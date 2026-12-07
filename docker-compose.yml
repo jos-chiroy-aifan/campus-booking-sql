@@ -1,0 +1,17 @@
+services:
+  postgres-booking:
+    image: postgres:16-alpine
+    container_name: campus_booking_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: campus_booking
+      POSTGRES_USER: booking_admin
+      POSTGRES_PASSWORD: booking_secret_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - booking_pgdata:/var/lib/postgresql/data
+
+volumes:
+  booking_pgdata:
